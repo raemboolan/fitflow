@@ -313,12 +313,17 @@ body,button,input,select,textarea{font-synthesis:none}
 .csa-i{height:100%;width:100%;overflow:hidden;border-radius:18px;background:#18181b;padding:14px;color:#fff;display:flex;flex-direction:column;gap:10px}
 .csa-i h2{color:#fff;text-shadow:none;margin:0}.csa-s{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:0}.csa-i>svg{margin-top:auto;display:block}
 .csa-s div{background:#ffffff12;border:1px solid #ffffff22;border-radius:14px;padding:8px 6px;text-align:center}.csa-s b{display:block;font-size:20px}.csa-s small{color:#ffffffaa;font-size:11px}
-#at .acts{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}#at .acts .btn{padding:3px 9px;font-size:12px}#at .pn{max-height:calc(100vh - 24px);overflow-y:auto}.ix.fl{color:#ff8a1f;fill:rgba(255,138,31,.35);filter:drop-shadow(0 0 2px #ff8a1f) drop-shadow(0 0 6px rgba(255,110,0,.8))}.rk{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;border:1.5px solid currentColor;font-size:.8em;font-weight:700}
+#at .acts{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}#at .acts .btn{padding:3px 9px;font-size:12px}#at .pn{max-height:calc(100vh - 24px);overflow-y:auto}.ix.fl{color:#ff8a1f;fill:rgba(255,138,31,.35);filter:drop-shadow(0 0 2px #ff8a1f) drop-shadow(0 0 6px rgba(255,110,0,.8))}
+.flw{all:unset;cursor:pointer;display:inline-flex;vertical-align:-.3em;-webkit-tap-highlight-color:transparent;border-radius:10px}.flw:focus-visible{outline:2px solid currentColor;outline-offset:2px}.ix.fw{width:1.8em;height:1.8em;vertical-align:baseline;margin:-.25em 0}@keyframes flwp{0%{transform:scale(.45) rotate(-14deg);opacity:.2}60%{transform:scale(1.15)}100%{transform:none;opacity:1}}.flw.pop .ix{animation:flwp .45s ease}.flw{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.flo{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex:1;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:14px;font-size:11px;color:var(--mut);border:1px solid transparent;-webkit-tap-highlight-color:transparent}.flo.on{border-color:var(--line,rgba(0,0,0,.2));background:var(--sand,rgba(0,0,0,.06));color:var(--ink)}.flo .ix{width:2em;height:2em;font-size:16px;margin:0}
+.fli{display:flex;align-items:center;gap:10px;padding:6px;border-radius:12px;margin-bottom:3px}.fli.cur{background:var(--sand,rgba(0,0,0,.06));box-shadow:inset 0 0 0 1px var(--line,rgba(0,0,0,.2))}.fli.lk .fic{opacity:.5}.fic{width:42px;flex:none;display:grid;place-items:center;font-size:16px}.fic .ix{width:2.2em;height:2.2em;margin:0}.fli .fw2{text-align:right;font-size:12px;max-width:44%;flex:none}.rk{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;border:1.5px solid currentColor;font-size:.8em;font-weight:700}
 /* floating timer = glass capsule sprite (falls back to the old round button when WebGL is missing) */
 #at .bub canvas.sp{display:none}
 #at .bub[data-gl]{width:72px;height:72px;border:0!important;border-radius:0;background:none!important;box-shadow:none!important;opacity:1;overflow:visible}
 #at .bub[data-gl] canvas.sp{display:block;position:absolute;left:-18px;top:-18px;width:108px;height:108px;pointer-events:none}
 #at .bub[data-gl] .lb{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);padding:2px 8px;border-radius:999px;background:rgba(8,12,24,.75);border:1px solid rgba(255,255,255,.35);color:#fff;font:600 11px/1.3 var(--font);white-space:nowrap;text-shadow:none}
+#at .bub[data-gl]{border-radius:50%;box-shadow:0 5px 10px rgba(30,40,80,.2)!important}
+#at .bub[data-gl].run,#at .bub[data-gl].rest{animation:none!important}
 #at .bub[data-gl].run{filter:drop-shadow(0 0 10px rgba(90,230,160,.75))}
 #at .bub[data-gl].rest{filter:drop-shadow(0 0 10px rgba(255,110,150,.8))}
 #at .pn .clr{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--mut)}
@@ -329,6 +334,7 @@ body,button,input,select,textarea{font-synthesis:none}
 html[data-bg=solid]{background:var(--solid,#14121c)!important}
 html[data-bg=solid][data-t] body{background:var(--solid,#14121c)!important}
 html[data-bg=solid] #pond,html[data-bg=solid] #rip,html[data-bg=solid] #nav{display:none!important}
+html[data-bg=solid] .card,html[data-bg=solid] .card:nth-child(n){-webkit-backdrop-filter:none;backdrop-filter:none}
 #mn{display:none}html[data-bg=solid] #mn{display:block}
 html[data-bg=solid][data-lum=light]{color-scheme:light;--ink:#17151f;--mut:#5d596b;--acc:#17151f;--acc2:#3b3750;--line:rgba(0,0,0,.14);--sand:rgba(0,0,0,.06);--bi:rgba(0,0,0,.3);--tint:20,20,40;--sf:rgba(255,255,255,.55);--edge:rgba(0,0,0,.14);--pan2:#ffffff;--gw:linear-gradient(180deg,rgba(0,0,0,.10),rgba(0,0,0,.04))}
 html[data-bg=solid][data-lum=light] .btn.g{color:var(--ink)}
@@ -369,7 +375,7 @@ html[data-bg=solid][data-lum=light] .bar{background:rgba(0,0,0,.08);border-color
 .mn-wrap{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;width:min(540px,calc(100vw - 16px))}
 .mn-dock{--mn-glow:201 242 74;--mn-bead:56px;--mn-rise:39px;--mn-r:16px;--mn-lo:#0c0814;--mn-cast:rgba(0,0,0,.74);--mn-shadow:rgba(0,0,0,.5);--mn-off:#a79eb8;--mn-on:#1a1420;position:relative;width:100%;height:78px;-webkit-user-select:none;user-select:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
 .mn-ground{position:absolute;inset:46% 7% 6% 7%;border-radius:999px;background:var(--mn-lo);box-shadow:0 10px 22px -8px var(--mn-cast),0 32px 56px -20px var(--mn-cast)}
-.mn-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 14px var(--mn-shadow))}
+.mn-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.mn-dock::before{content:"";position:absolute;inset:0;border-radius:var(--mn-r);box-shadow:0 6px 14px var(--mn-shadow);pointer-events:none}
 .mn-bead{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;width:var(--mn-bead);height:var(--mn-bead);margin:calc(var(--mn-bead)/-2) 0 0 calc(var(--mn-bead)/-2);opacity:0;transition:opacity .3s ease;will-change:transform;background:linear-gradient(168deg,color-mix(in srgb,rgb(var(--mn-glow)) 76%,#fff),rgb(var(--mn-glow)) 62%);box-shadow:0 0 0 1px rgb(var(--mn-glow)/.5),0 0 26px 2px rgb(var(--mn-glow)/.32),0 10px 18px -7px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.42),inset 0 -3px 6px -3px rgba(26,16,34,.18)}
 .mn-dock.ready .mn-bead{opacity:1}
 .mn-tabs{position:absolute;inset:0;display:flex;padding-inline:clamp(26px,10.5%,54px)}
@@ -603,6 +609,93 @@ const foot=(del)=>`<div class="row"><button class="btn">Save</button><button typ
 /* ---------- derived ---------- */
 const done=()=>S.h.slice();
 function streak(){const ds=new Set(S.h.map(x=>x.date));let n=0,d=new Date();if(!ds.has(ymd(d)))d=addD(d,-1);while(ds.has(ymd(d))){n++;d=addD(d,-1)}return n}
+/* ===== Streak symbol: flame, or a stemless flower that blooms in stages (tap to switch) ===== */
+const FL={
+ rose:{n:"Rose",s:"#ffc2cf",g:"255,60,100",ft:"#ffa6b8",fb:"#f01a4b",bt:"#d8405f",bb:"#8e0a2b",cen:"#b00a33"},
+ lily:{n:"Lily",s:"#fff1cf",g:"255,150,60",ft:"#fff3d0",fb:"#ffa14a",bt:"#f2c27a",bb:"#c9651a"},
+ lotus:{n:"Lotus",s:"#ffd6ee",g:"255,90,200",ft:"#ffc2e6",fb:"#ff3d9e",bt:"#e85aa8",bb:"#b0126a"},
+ orchid:{n:"Orchid",s:"#d5e6ff",g:"80,140,255",ft:"#3f6df0",fb:"#bfe0ff",bt:"#2f4fc0",bb:"#7da4ee"}
+};
+const FKEYS=["rose","lily","lotus","orchid","flame"];
+const FSTG=[0,7,21,45,90],FSN=["Tiny bud","Bud","Opening","Blooming","Full bloom"];
+let flU=0;
+function flStage(n){let s=0;FSTG.forEach((t,i)=>{if(n>=t)s=i});return s}
+function flPet(rot,L,w,x,y,fill,vn){const v=vn===3?`M0 ${-L*.15}L0 ${-L*.64}M0 ${-L*.15}L${-w*.75} ${-L*.56}M0 ${-L*.15}L${w*.75} ${-L*.56}`:`M0 ${-L*.18}L0 ${-L*.62}`;return `<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M0 0C${-w} ${-L*.28} ${-w*1.1} ${-L*.78} 0 ${-L}C${w*1.1} ${-L*.78} ${w} ${-L*.28} 0 0Z" fill="${fill}"/><path d="${v}" fill="none" stroke-width=".5" opacity=".55"/></g>`}
+function flScal(cx,cy,r,n,fill){const p=[];for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;p.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}const b=(r*Math.sin(Math.PI/n)*1.18).toFixed(2);let d="M"+p[0][0].toFixed(2)+" "+p[0][1].toFixed(2);for(let i=1;i<=n;i++){const q=p[i%n];d+="A"+b+" "+b+" 0 0 1 "+q[0].toFixed(2)+" "+q[1].toFixed(2)}return `<path d="${d}Z" fill="${fill}"/>`}
+function flDefs(id,c){const S=(o,col)=>`<stop offset="${o}" stop-color="${col}"/>`,L=(k,s)=>`<linearGradient id="${id}${k}" x1="0" y1="0" x2="0" y2="1">${s}</linearGradient>`;
+ return `<defs>${L("f",S(0,c.ft)+S(1,c.fb))}${L("b",S(0,c.bt)+S(1,c.bb))}${L("u",S(0,c.ft)+S(.55,c.fb)+S(1,"#79de5c"))}${L("g",S(0,"#a6f08a")+S(1,"#4cbf3a"))}${L("p",S(0,"#d9a0ff")+S(1,"#7a45c0"))}<radialGradient id="${id}r" cx=".5" cy=".55" r=".6">${S(0,c.cen||c.fb)}${S(1,c.ft)}</radialGradient></defs>`}
+/* petals: [rotation, length, width, gradient(f=front b=back u=bud)] drawn back to front around a shared base */
+const LOT=[
+ [18,[[-10,9.5,2.6,"u"],[10,9.5,2.6,"u"],[0,10.5,2.9,"u"]]],
+ [18,[[-76,4.8,1.7,"b"],[76,4.8,1.7,"b"],[-22,9.5,2.7,"u"],[22,9.5,2.7,"u"],[-9,10.5,2.9,"u"],[9,10.5,2.9,"u"],[0,11.2,3,"u"]]],
+ [18,[[180,3.2,1.8,"b"],[-78,6.5,2.2,"b"],[78,6.5,2.2,"b"],[-34,9.5,2.8,"b"],[34,9.5,2.8,"b"],[-12,10.5,3,"f"],[12,10.5,3,"f"],[0,11.5,3.2,"f"]]],
+ [17.6,[[180,3.4,2,"b"],[-88,8,2.4,"b"],[88,8,2.4,"b"],[-62,9,2.8,"b"],[62,9,2.8,"b"],[-36,10,3,"f"],[36,10,3,"f"],[-14,10.8,3.1,"f"],[14,10.8,3.1,"f"],[0,11.3,3.2,"f"]]],
+ [18,[[180,3.6,2.1,"b"],[-120,5,2,"b"],[120,5,2,"b"],[-92,9,2.6,"b"],[92,9,2.6,"b"],[-70,9.6,3,"b"],[70,9.6,3,"b"],[-48,10.3,3.2,"f"],[48,10.3,3.2,"f"],[-26,11,3.3,"f"],[26,11,3.3,"f"],[0,11.6,3.4,"f"]]]
+];
+const LIL=[
+ [17.6,[[-5,10.5,2,"u"],[5,10.5,2,"u"],[0,11.5,2.3,"u"]]],
+ [17.6,[[-14,10.5,2.1,"u"],[14,10.5,2.1,"u"],[-5,11.3,2.2,"u"],[5,11.3,2.2,"u"],[0,12,2.4,"u"]]],
+ [17.6,[[-30,10.5,2.3,"b"],[30,10.5,2.3,"b"],[-15,11,2.4,"f"],[15,11,2.4,"f"],[0,11.8,2.5,"f"]]],
+ [17.6,[[-74,10,2.4,"b"],[74,10,2.4,"b"],[-50,10.6,2.5,"b"],[50,10.6,2.5,"b"],[-24,11,2.6,"f"],[24,11,2.6,"f"],[0,11.5,2.6,"f"]]],
+ [17.6,[[-100,9.5,2.4,"b"],[100,9.5,2.4,"b"],[-76,10.3,2.6,"b"],[76,10.3,2.6,"b"],[-52,11,2.7,"f"],[52,11,2.7,"f"],[-26,11.4,2.8,"f"],[26,11.4,2.8,"f"],[0,11.8,2.8,"f"]]]
+];
+function flRose(id,s){
+ const G=`url(#${id}g)`,H=`url(#${id}r)`,F=`url(#${id}f)`,n=v=>(+v).toFixed(1),th='fill="none" stroke-width=".7" opacity=".75"';
+ const sep=y=>`<path d="M12 ${y}c-3 .2-5-1-5.8-3.4 2.6-.2 4.8.8 5.8 3.4zM12 ${y}c3 .2 5-1 5.8-3.4-2.6-.2-4.8.8-5.8 3.4z" fill="${G}" stroke="#a6f08a"/>`;
+ const sw=(cx,cy,r)=>`<path d="M${n(cx-.45*r)} ${n(cy-.1*r)}a${n(.45*r)} ${n(.45*r)} 0 0 1 ${n(.9*r)} 0M${n(cx-.22*r)} ${n(cy+.14*r)}a${n(.22*r)} ${n(.22*r)} 0 1 1 ${n(.44*r)} 0M${n(cx-.72*r)} ${n(cy+.2*r)}a${n(.72*r)} ${n(.72*r)} 0 0 0 ${n(1.44*r)} 0" ${th}/>`;
+ if(s===0)return `<path d="M12 7C14.6 9 15.6 12 15.2 14.6c-.3 1.9-1.8 3-3.2 3s-2.9-1.1-3.2-3C8.4 12 9.4 9 12 7z" fill="url(#${id}u)"/><path d="M9.6 12.4c1.6-1 3.6-1 5 .4M12 7.6c-.6 2-.4 4 .4 6" ${th}/>`+sep(17.6);
+ if(s===1)return `<path d="M12 4.6C15.2 7 16.6 10.6 16 14c-.4 2.4-2.2 3.8-4 3.8S8.4 16.4 8 14c-.6-3.4.8-7 4-9.4z" fill="url(#${id}u)"/><path d="M8.6 11.2c2 1.4 5 1.4 6.8 0M12 5c-1 2.6-.8 5.4.6 8" ${th}/>`+sep(18.4);
+ if(s===2)return `<path d="M5.8 10.4C5.8 6.6 8.6 4.6 12 4.6s6.2 2 6.2 5.8c0 4.4-2.8 7.6-6.2 7.6S5.8 14.8 5.8 10.4z" fill="${H}"/><path d="M8.4 10c1.4 2 6 2 7.2 0M12 6.4c-2 .8-3 2.2-2.8 4M15.6 9.4c.4-2-.6-3.2-2-3.6" ${th}/>`+sep(18.6);
+ if(s===3)return flScal(12,11.2,6.8,5,H)+sw(12,11.2,5.4);
+ return flScal(12,11.8,8,6,H)+flScal(12,11.8,4.9,5,F)+sw(12,11.8,5.2);
+}
+function flOrchid(id,s){
+ const u=k=>`url(#${id}${k})`,P=(r,L,w,k,y,vn)=>flPet(r,L,w,12,y,u(k),vn);
+ const lip=(y,c)=>P(-38,4.4*c,2.2*c,"p",y)+P(38,4.4*c,2.2*c,"p",y)+P(180,4.6*c,2.6*c,"p",y-.2)+`<ellipse cx="12" cy="${(y-1.9*c).toFixed(1)}" rx="${(.8*c).toFixed(1)}" ry="${(1.1*c).toFixed(1)}" fill="#f6c4d6"/><circle cx="12" cy="${(y+.6*c).toFixed(1)}" r="${(.85*c).toFixed(1)}" fill="#ffa11f" stroke="none"/>`;
+ if(s===0)return P(-12,7.5,2.5,"u",17.5)+P(12,7.5,2.5,"u",17.5)+P(0,8.4,2.7,"u",17.5);
+ if(s===1)return P(-20,8.6,2.8,"u",18)+P(20,8.6,2.8,"u",18)+P(-8,9.4,3,"u",18)+P(8,9.4,3,"u",18)+P(0,10,3.1,"u",18);
+ if(s===2)return P(180,3,1.8,"p",17.2)+P(-26,9,3.4,"b",17.4)+P(26,9,3.4,"b",17.4)+P(-9,9.8,3.2,"f",17.4)+P(9,9.8,3.2,"f",17.4);
+ if(s===3)return P(0,8.6,2.7,"b",12.8)+P(-148,6.8,3,"b",12.8)+P(148,6.8,3,"b",12.8)+P(-66,8.6,3.9,"f",12.8,3)+P(66,8.6,3.9,"f",12.8,3)+lip(13.8,.95);
+ return P(0,9.6,2.9,"b",12.2,3)+P(-150,8.2,3.4,"b",12.2)+P(150,8.2,3.4,"b",12.2)+P(-70,10,5,"f",12.2,3)+P(70,10,5,"f",12.2,3)+lip(13.6,1.3);
+}
+function flowerSvg(t,s){
+ if(t==="flame")return IX.flame;
+ const f=FL[t]||FL.rose,id="fg"+(++flU);let b="";
+ if(t==="rose")b=flRose(id,s);else if(t==="orchid")b=flOrchid(id,s);
+ else{
+  const T=t==="lotus"?LOT:LIL,y0=T[s][0];
+  b=T[s][1].map(([r,L,w,k])=>flPet(r,L,w,12,y0,`url(#${id}${k})`)).join("");
+  if(t==="lily"&&s>=2){const st=s===2?[-8,8]:s===3?[-16,0,16]:[-26,-9,9,26],len=s===2?6:s===3?7.5:8.5;
+   b+=st.map(a=>{const x=12+len*Math.sin(a*Math.PI/180),y=16.2-len*Math.cos(a*Math.PI/180);return `<path d="M12 16.2L${x.toFixed(1)} ${y.toFixed(1)}" stroke="#ff7a1a" stroke-width=".9" fill="none"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r=".85" fill="#ff7a1a" stroke="none"/>`}).join("")}
+  if(t==="lotus"&&s>=3)b+=`<circle cx="12" cy="15.2" r="${s===4?1.5:1}" fill="#ffe27a" stroke="none" opacity=".85"/>`;
+ }
+ if(s===0||(s===4&&t!=="rose"&&t!=="orchid"))b+=`<g fill="currentColor" stroke="none" opacity=".85"><circle cx="12" cy="1.9" r=".5"/><circle cx="10.6" cy="3.3" r=".45"/><circle cx="13.4" cy="3.3" r=".45"/><circle cx="12" cy="4.7" r=".5"/></g>`;
+ return `<svg class="ix fw" viewBox="0 0 24 24" aria-hidden="true" style="color:${f.s};stroke-width:${t==="orchid"?.6:.9};filter:drop-shadow(0 0 1.5px rgba(${f.g},.9)) drop-shadow(0 0 5px rgba(${f.g},.75))">${flDefs(id,f)}${b}</svg>`;
+}
+function flTitle(){const k=S.set.flower||"rose";if(k==="flame")return "Streak flame (hold for options · tap to change)";const n=streak(),s=flStage(n),f=FL[k]||FL.rose;return f.n+" · "+FSN[s]+(s<4?" — next stage in "+(FSTG[s+1]-n)+" day"+(FSTG[s+1]-n===1?"":"s"):" — fully bloomed")+" (hold for stages · tap to change)"}
+function flBtn(){const f=S.set.flower||"rose";return `<button type="button" class="flw" data-a="flw" title="${flTitle()}" aria-label="Change streak symbol">${flowerSvg(f,flStage(streak()))}</button>`}
+function setFlower(k){S.set.flower=k;save();const st=flStage(streak());document.querySelectorAll(".flw").forEach(b=>{b.innerHTML=flowerSvg(k,st);b.title=flTitle();b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")})}
+function swapFlower(){const c=FKEYS.indexOf(S.set.flower||"rose"),k=FKEYS[(c+1)%FKEYS.length];setFlower(k);toast(k==="flame"?"Flame":FL[k].n+" · "+FSN[flStage(streak())])}
+function flInfo(){
+ const k=S.set.flower||"rose",n=streak(),st=flStage(n),dt=d=>new Date(Date.now()+d*864e5).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
+ const pick=FKEYS.map(x=>`<button type="button" class="flo${x===k?" on":""}" data-a="flwSet" data-k="${x}">${flowerSvg(x,4)}<span>${x==="flame"?"Flame":FL[x].n}</span></button>`).join("");
+ let body;
+ if(k==="flame")body=`<div class="lbl" style="margin:10px 0">The flame has no stages. Pick a flower above to watch it bloom as your streak grows.</div>`;
+ else{
+  const nx=st<4?FSTG[st+1]:0,pct=st<4?Math.round((n-FSTG[st])/(nx-FSTG[st])*100):100;
+  body=`<div class="lbl" style="margin:10px 0 6px"><b>${FL[k].n}</b> · ${FSN[st]} · ${n} day${n===1?"":"s"} streak</div><div class="bar" style="margin-bottom:6px"><i style="width:${pct}%"></i></div><div class="lbl" style="margin-bottom:10px">${st<4?(nx-n)+" more day"+(nx-n===1?"":"s")+" to “"+FSN[st+1]+"”":"Fully bloomed. Keep it going!"}</div>`+
+  FSN.map((nm,i)=>{const d=FSTG[i],done=n>=d,left=d-n;return `<div class="fli${i===st?" cur":""}${done?"":" lk"}"><span class="fic">${flowerSvg(k,i)}</span><div class="sp"><b>${nm}</b><div class="lbl">${d?"Day "+d:"Day 0"}</div></div><div class="lbl fw2">${i===st?"You are here":done?"Reached ✓":"in "+left+" day"+(left===1?"":"s")+"<br>≈ "+dt(left)}</div></div>`}).join("")+
+  `<div class="lbl" style="margin-top:8px">Dates assume you work out every day from now. Miss a day and the streak, and the flower, starts over.</div>`;
+ }
+ modal(`<h2>Streak symbol</h2><div class="row" style="gap:4px;margin-bottom:2px">${pick}</div>${body}<div class="row" style="justify-content:center;margin-top:12px"><button type="button" class="btn g" data-x>Close</button></div>`,()=>{});
+}
+(function(){let t=0,fired=false,sx=0,sy=0;const q=e=>e.target.closest&&e.target.closest(".flw");
+ document.addEventListener("pointerdown",e=>{if(!q(e))return;fired=false;sx=e.clientX;sy=e.clientY;clearTimeout(t);t=setTimeout(()=>{t=0;fired=true;try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}flInfo()},450)},true);
+ document.addEventListener("pointermove",e=>{if(t&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10)){clearTimeout(t);t=0}},true);
+ const stop=()=>{clearTimeout(t);t=0};document.addEventListener("pointerup",stop,true);document.addEventListener("pointercancel",stop,true);
+ document.addEventListener("click",e=>{if(fired&&q(e)){fired=false;e.stopPropagation();e.preventDefault()}},true);
+ document.addEventListener("contextmenu",e=>{if(q(e))e.preventDefault()});
+})();
 function weekHist(off=0){const a=ymd(addD(monday(new Date()),off*7)),b=ymd(addD(monday(new Date()),off*7+6));return S.h.filter(x=>x.date>=a&&x.date<=b)}
 function chart(){const m=monday(new Date());const vals=[...Array(7)].map((_,i)=>S.h.filter(x=>x.date===ymd(addD(m,i))).reduce((a,x)=>a+x.sec/60,0));const mx=Math.max(30,...vals);
  return `<svg viewBox="0 0 280 120" width="100%" role="img" aria-label="Minutes of exercise per day"><defs><linearGradient id="glF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".55" stop-color="#d6ecff" stop-opacity=".24"/><stop offset="1" stop-color="#fff" stop-opacity=".14"/></linearGradient><linearGradient id="glT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".11"/><stop offset="1" stop-color="#fff" stop-opacity=".03"/></linearGradient></defs>${vals.map((v,i)=>{const h=Math.max(v/mx*80,4),x=i*40+8,y=90-h,rx=Math.min(12,h/2);return `<rect x="${x}" y="10" width="24" height="80" rx="12" fill="url(#glT)" stroke="#fff" stroke-opacity=".18"/><rect x="${x}" y="${y}" width="24" height="${h}" rx="${rx}" fill="url(#glF)" stroke="#fff" stroke-opacity=".65"><title>${Math.round(v)} min</title></rect>${h>12?`<rect x="${x+4.5}" y="${y+3}" width="4" height="${h-6}" rx="2" fill="#fff" fill-opacity=".38"/>`:""}<text x="${x+12}" y="108" font-size="10" text-anchor="middle" fill="var(--mut)">${DAYS[i].slice(0,3)}</text>`}).join("")}</svg>`}
@@ -612,7 +705,7 @@ function vDash(){const h=new Date().getHours();const g=h<11?"Good Morning":h<15?
  const t=today(),td=S.sch.filter(x=>x.date===t).sort((a,b)=>(a.time||"").localeCompare(b.time||""));const wk=weekHist();const sec=wk.reduce((a,x)=>a+x.sec,0),kc=wk.reduce((a,x)=>a+(+x.kcal||0),0);
  const gm=S.set.gmin||150,wm=Math.round(sec/60),pct=Math.min(100,Math.round(wm/gm*100));
  return `<h1>${g}${S.set.name?", "+esc(S.set.name):""}! Ready to Move?</h1><p class="sub">${new Date().toLocaleDateString("en-US",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</p>
- <div class="row" style="margin-bottom:14px"><span class="stk b">${IX.flame} ${streak()} day streak</span>${friendChip()}<span class="stk p">This user finished ${S.h.length} workouts</span></div>
+ <div class="row" style="margin-bottom:14px"><span class="stk b">${flBtn()} ${streak()} day streak</span>${friendChip()}<span class="stk p">This user finished ${S.h.length} workouts</span></div>
  ${td.length||wk.length&&S.h.some(x=>x.date===t)?"":`<div class="pill">No progress today yet. Start from the timer.</div>`}
  ${trackerCard()}
  <div class="card"><div class="row"><div class="ring"><svg viewBox="0 0 84 84" width="84" height="84"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--sand)" stroke-width="7"/><circle cx="42" cy="42" r="34" fill="none" stroke="var(--acc)" stroke-width="7" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="${213.6*(1-pct/100)}" transform="rotate(-90 42 42)" style="filter:drop-shadow(0 0 5px var(--acc))"/></svg><b>${pct}%</b></div>
@@ -622,8 +715,8 @@ function vDash(){const h=new Date().getHours();const g=h<11?"Good Morning":h<15?
  <div class="grid"><div class="card h"><div class="lbl">This week’s workout</div><div class="big">${wk.length}</div><div class="bar"><i style="width:${pct}%"></i></div><div class="lbl">target ${S.set.goal||4}/week</div></div>
  <div class="card h"><div class="lbl">Total duration</div><div class="big">${hm(sec)}</div></div>
  <div class="card h"><div class="lbl">Distance (this week)</div><div class="big">${wk.reduce((a,x)=>a+(x.dist||0),0).toFixed(1)} km</div></div>
- <div class="card h"><div class="lbl">Streak</div><div class="big">${streak()} days ${IX.flame}</div></div></div>
- <div class="csa"><div class="csa-p"><div class="csa-h"><div class="lbl">Keep the flow going</div><div class="csa-t">${wm} min<span>moved this week</span></div></div><div class="csa-c"><div class="csa-i"><h2>Weekly progress (min)</h2>${chart()}<div class="csa-s"><div><b>${wk.length}/${S.set.goal||4}</b><small>workouts</small></div><div><b>${hm(sec)}</b><small>duration</small></div><div><b>${streak()} ${IX.flame}</b><small>day streak</small></div></div></div></div></div></div><div class="card"><h2>Share today’s movement</h2><div class="lbl" style="margin-bottom:10px">All the workouts you did today, each with its own time. Distance only counts for Run and Walk.</div><img id="mvp" alt="Today’s movement card" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" style="width:100%;aspect-ratio:4/5;display:block;border-radius:16px;background:#0b1b2b"><div class="row" style="margin-top:12px"><button class="btn" data-a="mvImg" ${S.h.some(x=>x.date===t)?"":"disabled"}>${IX.dl} Download image</button><button class="btn g" data-a="mvPhoto">${IX.camera} Photo background</button><button class="btn g" data-a="mvNoPhoto">Remove photo</button></div><input type="file" id="mvf" accept="image/*" hidden></div>`}
+ <div class="card h"><div class="lbl">Streak</div><div class="big">${streak()} days ${flBtn()}</div></div></div>
+ <div class="csa"><div class="csa-p"><div class="csa-h"><div class="lbl">Keep the flow going</div><div class="csa-t">${wm} min<span>moved this week</span></div></div><div class="csa-c"><div class="csa-i"><h2>Weekly progress (min)</h2>${chart()}<div class="csa-s"><div><b>${wk.length}/${S.set.goal||4}</b><small>workouts</small></div><div><b>${hm(sec)}</b><small>duration</small></div><div><b>${streak()} ${flBtn()}</b><small>day streak</small></div></div></div></div></div></div><div class="card"><h2>Share today’s movement</h2><div class="lbl" style="margin-bottom:10px">All the workouts you did today, each with its own time. Distance only counts for Run and Walk.</div><img id="mvp" alt="Today’s movement card" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" style="width:100%;aspect-ratio:4/5;display:block;border-radius:16px;background:#0b1b2b"><div class="row" style="margin-top:12px"><button class="btn" data-a="mvImg" ${S.h.some(x=>x.date===t)?"":"disabled"}>${IX.dl} Download image</button><button class="btn g" data-a="mvPhoto">${IX.camera} Photo background</button><button class="btn g" data-a="mvNoPhoto">Remove photo</button></div><input type="file" id="mvf" accept="image/*" hidden></div>`}
 
 function weekStart(){return addD(monday(new Date()),weekOff*7)}
 function vSch(){const ws=weekStart(),t=today();
@@ -779,7 +872,7 @@ document.addEventListener("change",e=>{const t=e.target,a=t.dataset.a;if(a==="st
  if(a==="rt"){const i=t.dataset.i,k=+t.dataset.k;S.rt[i]=S.rt[i]||[];S.rt[i][k]=t.value;S.rt[i]=S.rt[i].filter(Boolean);save()}
  if(a==="wmode"){W.mode=t.value;W.sec=0;W.run=false;render()}if(a==="wcd"){W.cd=Math.max(1,+t.value)*60}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.tagName==="SELECT"||b.tagName==="INPUT")return;const a=b.dataset.a,id=b.dataset.id;
- const A={theme:()=>{setT(b.dataset.th);render()},go:()=>{view=b.dataset.v;render()},sel:()=>{selDay=b.dataset.d;render()},wk:()=>{weekOff=+b.dataset.n?weekOff+ +b.dataset.n:0;render()},
+ const A={flw:()=>swapFlower(),flwSet:()=>{setFlower(b.dataset.k);flInfo()},theme:()=>{setT(b.dataset.th);render()},go:()=>{view=b.dataset.v;render()},sel:()=>{selDay=b.dataset.d;render()},wk:()=>{weekOff=+b.dataset.n?weekOff+ +b.dataset.n:0;render()},
  addSch:()=>schForm(),editSch:()=>schForm(find("sch",id)),delSch:()=>cfm("Delete this schedule?",()=>{S.sch=S.sch.filter(x=>x.id!==id);save();render()}),
  playVid:()=>playVid(id),closeVid:()=>closeM(),upVid:()=>upForm(),upCat:()=>upForm(b.dataset.c),addCat:()=>addCat(),delCat:()=>delCat(b.dataset.c),playAll:()=>playAll(b.dataset.c),editVid:()=>vidForm(find("v",id)),delVid:()=>cfm("Delete this video?",()=>{const ov=find("v",id);if(ov&&ov.aid)claude.use("assets").then(a=>a&&a.delete(ov.aid)).catch(()=>{});if(ov&&ov.bid)VDB.del(ov.bid).catch(()=>{});S.v=S.v.filter(x=>x.id!==id);S.mix.forEach(m=>m.items=m.items.filter(i=>i!==id));save();render()}),
  newMix:()=>S.v.length?mixForm():toast("Add videos to the Library first"),editMix:()=>mixForm(find("mix",id)),delMix:()=>cfm("Delete this compilation?",()=>{S.mix=S.mix.filter(x=>x.id!==id);save();render()}),
@@ -839,7 +932,7 @@ function upd(){root.hidden=S.set&&S.set.at===false;
  const sg=W.act+"|"+(W.sec>0);if(sg!==aSg){aSg=sg;root.querySelector("#ata").innerHTML=ACT.map(([n,i])=>'<button type="button" class="btn s'+(W.act===n?"":" g")+'" data-at-act="pick" data-c="'+n+'">'+i+" "+n+"</button>").join("")}
  const txt=fmt(W.mode==="up"?W.sec:W.cd-W.sec),resting=W.rest>0;
  const lab=resting?W.rest+"s":(W.run||W.sec>0)?txt:"";
- b.className="bub"+(resting?" rest":W.run?" run":"")+(lab.length>5?" long":"");
+ {const cn="bub"+(resting?" rest":W.run?" run":"")+(lab.length>5?" long":"");if(b.className!==cn)b.className=cn}
  {const lb=b.querySelector(".lb"),ic=b.querySelector(".ic");lb.textContent=lab;lb.style.display=lab?"":"none";ic.style.display=lab||b.dataset.gl?"none":""}
  b.setAttribute("aria-label","Open timer controls"+(lab?" – "+lab:""));
  if(root.classList.contains("open")){root.querySelector("#att").textContent=txt;root.querySelector("#atr").textContent=resting?"Rest: "+W.rest+"s":"";
@@ -853,14 +946,15 @@ document.addEventListener("change",e=>{if(e.target.hasAttribute&&e.target.hasAtt
 /* ===== Glass-capsule sprite = the floating timer button (ray-traced in one fragment shader, follows the finger/cursor, blinks) ===== */
 (function(){const b=document.getElementById("atb"),cv=b&&b.querySelector("canvas.sp"),root=document.getElementById("at");if(!cv)return;
 const FRAG=`
-uniform vec2 uC;uniform float uR,uRi,uLip,uBR,uFr,uDpr,uT,uOpen;uniform vec3 uSN,uBC;uniform mat3 uRot;uniform vec4 uEye;
+uniform vec2 uC,uHL;uniform float uR,uRi,uLip,uBR,uFr,uDpr,uT,uOpen,uGl,uLm;uniform vec3 uSN,uBC;uniform mat3 uRot;uniform vec4 uEye;
 const float IOR=1.5;uniform vec3 BALL;
 float hash13(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
-float stad(vec2 m,vec2 c,float a,float hl,float hw,float bl){vec2 d=m-c;float ca=cos(a),sa=sin(a);vec2 q=vec2(ca*d.x+sa*d.y,-sa*d.x+ca*d.y);q.x=max(abs(q.x)-hl,0.);float w=hw+bl,k=length(q)/w;return(smoothstep(1.,.6,k)*.8+exp(-k*k*.9)*.2)*(hw/w)*((hl+hw)/(hl+w));}
+float arc(vec2 m,float a0,float sp,float r0,float wd){float rm=length(m),an=atan(m.y,m.x+1e-5),da=abs(mod(an-a0+3.14159265,6.2831853)-3.14159265);float c=max(cos(min(da/sp,1.)*1.5707963),0.),t=(rm-r0)/wd;return c*c*exp(-t*t);}
 vec2 pol(float r,float d){float a=radians(d);return r*vec2(cos(a),sin(a));}
-vec3 env(vec3 R,float bl,float ring,float mz,float up){vec3 h=R+vec3(0,0,1);float lh=length(h);vec2 m=lh>1e-4?h.xy/lh:normalize(R.xy+1e-6);m*=mz;float rm=length(m),s=0.;
-s+=stad(m,pol(.884,92.7),radians(161.),.04,.024,bl)*up;s+=stad(m,pol(.839,73.1),radians(149.),.13,.04,bl)*up;s+=stad(m,pol(.892,61.1),radians(144.),.145,.033,bl)*up;s+=stad(m,pol(.884,33.4),radians(120.),.16,.036,bl)*.9;s+=stad(m,pol(.825,34.2),radians(116.),.105,.04,bl);
-return vec3(1,.99,.98)*30.*s+vec3(.93,.95,1)*3.2*smoothstep(.982,.999,rm)*ring+vec3(.9,.93,1)*.05*smoothstep(-.2,.9,m.y)*(1.-rm*rm*.5);}
+vec3 env(vec3 R,float bl,float ring,float mz,float up,float sp){vec3 h=R+vec3(0,0,1);float lh=length(h);vec2 m=lh>1e-4?h.xy/lh:normalize(R.xy+1e-6);m*=mz;float rm=length(m),wd=.04+bl*.9,s=0.;
+s+=arc(m,radians(62.),radians(46.),.86,wd)*up;s+=arc(m,radians(215.),radians(30.),.84,wd)*.35;
+{vec2 d=m-(pol(.66,56.)+uHL);float t=length(d)/(.09+bl*.5);s+=exp(-t*t)*sp*1.2;}
+return vec3(1,.99,.98)*11.*s+vec3(.93,.95,1)*3.2*smoothstep(.982,.999,rm)*ring+vec3(.9,.93,1)*.05*smoothstep(-.2,.9,m.y)*(1.-rm*rm*.5);}
 float fres(float c){c=clamp(c,0.,1.);return .04+.96*pow(1.-c,5.);}
 vec2 sph(vec3 ro,vec3 rd,vec3 c,float r){vec3 oc=ro-c;float b=dot(oc,rd),h=b*b-(dot(oc,oc)-r*r);if(h<0.)return vec2(-1);h=sqrt(h);return vec2(-b-h,-b+h);}
 vec3 ball(vec3 P,vec3 rd,float px){vec3 n=normalize(P-uBC),nl=n*uRot,al=BALL;float eye=0.;
@@ -870,35 +964,36 @@ float d=clamp((dot(n,normalize(vec3(.62,.62,.48)))+.6)/1.6,0.,1.);vec3 c=al*(.8+
 c+=vec3(.3)*pow(1.-clamp(n.z,0.,1.),1.6)*smoothstep(-.5,.7,dot(n.xy,vec2(.55,.83)))*(1.-eye);
 c+=vec3(.45)*pow(max(dot(n,normalize(vec3(.62,.62,.35))),0.),1.5)*(1.-eye);
 vec3 R=reflect(rd,n);float F=.04+.96*pow(1.-max(dot(-rd,n),0.),5.);
-return c+env(R,mix(.06,.04,eye),.1,1.15,.15)*mix(F*1.2,F*1.8+.03,eye);}
+return c+env(R,mix(.09,.05,eye),.1,1.15,.15,1.)*mix(F*1.2,F*.5+.02,eye);}
 float tone(float x){return x<.8?x:.8+.2*(1.-exp(-(x-.8)/.2));}
 vec4 shade(vec2 fc){float px=1./uR;vec2 p=(fc-uC)*px;float r=length(p);vec3 rd=vec3(0,0,-1);
-float x=max(r-1.,0.);vec3 halo=vec3(.92,.95,1)*(.11*exp(-x/.006)+.03*exp(-x/.02)),col=halo;float cov=1.-smoothstep(1.-px,1.+px,r);
-if(cov>0.){float rr=min(r,.99999);vec3 P0=vec3(p,sqrt(1.-rr*rr));float Fo=fres(P0.z);vec3 refl=env(reflect(rd,P0),0.,1.,1.,1.)*Fo;
+float x=max(r-1.,0.);vec3 halo=vec3(.92,.95,1)*(.11*exp(-x/.006)+.03*exp(-x/.02)),col=halo;float cov=1.-smoothstep(1.-px,1.+px,r);float ga=1.;
+if(cov>0.){float rr=min(r,.99999);vec3 P0=vec3(p,sqrt(1.-rr*rr));float Fo=fres(P0.z);vec3 refl=env(reflect(rd,P0),.02,1.,1.,1.,0.)*Fo;
 float fm=smoothstep(.012,-.012,dot(uSN,P0)+.05)*uFr;
-vec3 r1=refract(rd,P0,1./IOR);vec2 hi=sph(P0,r1,vec3(0),uRi);vec3 Pi=P0+r1*hi.x,r2=refract(r1,Pi/uRi,IOR),inner;float bz=-9.;
+vec3 r1=refract(rd,P0,1./IOR);vec2 hi=sph(P0,r1,vec3(0),uRi);vec3 Pi=P0+r1*hi.x,r2=refract(r1,Pi/uRi,IOR),inner;float bz=-9.;float ob=0.;
 if(hi.x>0.&&dot(r2,r2)>1e-4){vec2 hb=sph(Pi,r2,uBC,uBR);
-if(hb.x>0.){vec3 Pb=Pi+r2*hb.x;bz=Pb.z;inner=ball(Pb,r2,px);}
-else{vec2 hw=sph(Pi,r2,vec3(0),uRi);vec3 Nin=-(Pi+r2*hw.y)/uRi;inner=vec3(.02)+env(reflect(r2,Nin),.02,.4,1.,1.)*fres(dot(-r2,Nin))*.55;}
+if(hb.x>0.){vec3 Pb=Pi+r2*hb.x;bz=Pb.z;inner=ball(Pb,r2,px);ob=1.;}
+else{vec2 hw=sph(Pi,r2,vec3(0),uRi);vec3 Nin=-(Pi+r2*hw.y)/uRi;vec3 bk=env(reflect(r2,Nin),.07,.4,1.,1.,0.)*fres(dot(-r2,Nin))*.55;inner=vec3(.02)+bk;ob=clamp(max(bk.r,max(bk.g,bk.b))*1.6,0.,.85);}
 inner*=vec3(.96,.975,.985);
 if(fm>0.){vec3 oc=uBC-Pi;float dist=length(oc-r2*max(dot(oc,r2),0.)),bc=smoothstep(uBR+.24,uBR-.22,dist),milk=pow(smoothstep(.8,.22,P0.z),1.8);vec3 behind=mix(inner*.35,BALL*.6,bc);
-vec3 fr=behind*(1.-milk*.8)+vec3(.88,.9,.97)*(.45+.5*max(dot(normalize(P0),normalize(vec3(-.95,-.15,.3))),0.))*(.02+.98*milk);inner=mix(inner,fr,fm);}}
-else{float bd=(r-uRi)/(1.-uRi);inner=vec3(.04)*(.8+.6*bd)+vec3(.9,.93,1)*.6*exp(-pow(bd/.12,2.))*smoothstep(-.1,.8,p.y);if(fm>0.)inner=mix(inner,vec3(.8,.82,.88),fm);}
-col=inner*(1.-Fo)+refl;
+vec3 fr=behind*(1.-milk*.8)+vec3(.88,.9,.97)*(.45+.5*max(dot(normalize(P0),normalize(vec3(-.95,-.15,.3))),0.))*(.02+.98*milk);ob=mix(ob,max(bc*.9,.18+.5*milk),fm);inner=mix(inner,fr,fm);}}
+else{float bd=(r-uRi)/(1.-uRi);inner=vec3(.04)*(.8+.6*bd)+vec3(.9,.93,1)*.6*exp(-pow(bd/.12,2.))*smoothstep(-.1,.8,p.y);float hlg=exp(-pow(bd/.12,2.))*smoothstep(-.1,.8,p.y);ob=clamp(.14+hlg*.9,0.,1.);if(fm>0.){inner=mix(inner,vec3(.8,.82,.88),fm);ob=mix(ob,.4,fm);}}
+col=inner*(1.-Fo)+refl;ga=clamp(ob*(1.-.5*Fo)+max(refl.r,max(refl.g,refl.b))*.9,0.,1.);float rim=smoothstep(.86,.995,r)*uGl;col=mix(col,mix(vec3(.75,.85,1.),vec3(.03,.05,.1),uLm),rim*.4);ga=max(ga,rim*mix(.14,.3,uLm));
 if(abs(uSN.z)>1e-3){float zp=(-.05-uSN.x*p.x-uSN.y*p.y)/uSN.z,rp=length(vec3(p,zp));
-if(rp>uLip&&rp<1.){float s=(rp-uLip)/(1.-uLip),ds=px/(1.-uLip),body=smoothstep(-ds,ds,s)*smoothstep(1.+ds,1.-ds,s),w=max(1.3*ds,.07);
+if(rp>uLip&&rp<1.){float s=(rp-uLip)/(1.-uLip),ds=px/(1.-uLip)*max(1.,.45/abs(uSN.z)),body=smoothstep(-ds,ds,s)*smoothstep(1.+ds,1.-ds,s),w=max(1.3*ds,.07);
 float ln=smoothstep(max(1.8*ds,.14),0.,abs(s-.9))+.7*smoothstep(w,0.,abs(s-.5))+.85*smoothstep(w,0.,abs(s-.08));
-vec3 c2=col*.62+vec3(.12,.125,.15)*(.6+.6*uFr);c2=mix(c2,vec3(1.5),clamp(ln,0.,1.));col=mix(col,c2,body*smoothstep(-.03,.03,zp-bz)*(1.-(zp<0.?fm*.85:0.)));}}}
+vec3 c2=col*.62+vec3(.12,.125,.15)*(.6+.6*uFr);c2=mix(c2,vec3(1.5),clamp(ln,0.,1.));{float bm=body*smoothstep(-.03,.03,zp-bz)*(1.-(zp<0.?fm*.85:0.));col=mix(col,c2,bm);ga=mix(ga,clamp(ga+.1+clamp(ln,0.,1.)*.85,0.,1.),bm);}}}}
+if(uGl>.5){vec3 hg=pow(clamp(vec3(tone(halo.r),tone(halo.g),tone(halo.b)),0.,1.),vec3(1./2.2)),cg=pow(clamp(vec3(tone(col.r),tone(col.g),tone(col.b)),0.,1.),vec3(1./2.2));float ha=max(hg.r,max(hg.g,hg.b));return vec4(mix(hg,cg*ga,cov),mix(ha,ga,cov));}
 col=mix(halo,col,cov);col=vec3(tone(col.r),tone(col.g),tone(col.b));col=pow(clamp(col,0.,1.),vec3(1./2.2));
 col+=(hash13(vec3(floor(fc/max(uDpr,1.)),uT))-.5)*(4./255.)*cov;col=clamp(col,0.,1.);
 return vec4(col,mix(max(col.r,max(col.g,col.b)),1.,cov));}
-void main(){vec2 f=gl_FragCoord.xy;gl_FragColor=(shade(f+vec2(-.25,-.25))+shade(f+vec2(.25,-.25))+shade(f+vec2(-.25,.25))+shade(f+vec2(.25,.25)))*.25;}`;
+void main(){vec2 f=gl_FragCoord.xy;gl_FragColor=(shade(f+vec2(-.2,-.25))+shade(f+vec2(.2,.25)))*.5;}`;
 const gl=cv.getContext("webgl",{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,powerPreference:"low-power"});if(!gl)return;
 const mk=(t,s)=>{const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);return gl.getShaderParameter(h,gl.COMPILE_STATUS)?h:null},hp=gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT),
 vs=mk(gl.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"),fs=mk(gl.FRAGMENT_SHADER,"precision "+(hp&&hp.precision>0?"highp":"mediump")+" float;\n"+FRAG);if(!vs||!fs)return;
 const pg=gl.createProgram();gl.attachShader(pg,vs);gl.attachShader(pg,fs);gl.bindAttribLocation(pg,0,"a");gl.linkProgram(pg);if(!gl.getProgramParameter(pg,gl.LINK_STATUS))return;gl.useProgram(pg);
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-const U={};["BALL","uC","uR","uRi","uLip","uBR","uFr","uDpr","uT","uOpen","uSN","uBC","uRot","uEye"].forEach(n=>U[n]=gl.getUniformLocation(pg,n));
+const U={};["BALL","uC","uR","uRi","uLip","uBR","uFr","uDpr","uT","uOpen","uGl","uLm","uHL","uSN","uBC","uRot","uEye"].forEach(n=>U[n]=gl.getUniformLocation(pg,n));
 b.dataset.gl="1";
 const D=Math.PI/180,FRAME=108,RAD=.709*.95*FRAME/2,rm=matchMedia("(prefers-reduced-motion: reduce)").matches,ptr={x:0,y:0,on:false,down:false,t:-1e9,off:0},rot=new Float32Array(9);
 let ch="",cl=[0,0,0.9],yaw=0,pitch=10*D,lx=0,ly=0,open=1,sq=0,nb=1.6,bt=-1,clock=0,last=0,drew=0,dpr=1;
@@ -908,8 +1003,8 @@ addEventListener("pointerdown",e=>{rec(e);if(b.contains(e.target))ptr.down=true}
 const up=e=>{ptr.down=false;ptr.t=performance.now();if(e.pointerType==="touch"){clearTimeout(ptr.off);ptr.off=setTimeout(()=>ptr.on=false,1400)}};
 addEventListener("pointerup",up,{passive:true});addEventListener("pointercancel",up,{passive:true});
 addEventListener("pointerout",e=>{if(!e.relatedTarget&&e.pointerType!=="touch")ptr.on=false},{passive:true});
-function size(){dpr=Math.min(Math.max(devicePixelRatio||1,1.5),3);cv.width=cv.height=Math.round(FRAME*dpr);gl.viewport(0,0,cv.width,cv.height)}size();addEventListener("resize",size);
-function loop(now){requestAnimationFrame(loop);if(document.hidden||root.hidden||root.classList.contains("open")){last=0;return}
+function size(){dpr=Math.min(Math.max(devicePixelRatio||1,1.5),2);cv.width=cv.height=Math.round(FRAME*dpr);gl.viewport(0,0,cv.width,cv.height)}size();addEventListener("resize",size);
+function loop(now){requestAnimationFrame(loop);if(document.hidden||root.hidden||root.classList.contains("open")){last=0;return}if(now<(window.__fxHold||0))return;
 const dt=last?Math.min((now-last)/1000,.1):0;last=now;clock+=dt;const fl=rm?0:.8;let tx=0,ty=10*D,lxt=0,lyt=0;
 if(ptr.on){const r=cv.getBoundingClientRect(),dx=(ptr.x-(r.left+r.width/2))/RAD,dy=-(ptr.y-(r.top+r.height/2))/RAD,D2=1.6,lim=40*D;
 tx=Math.max(-lim,Math.min(lim,Math.atan2(dx,D2)));ty=Math.max(-lim,Math.min(lim,Math.atan2(dy,Math.hypot(dx,D2))));lxt=Math.max(-1,Math.min(1,dx/2.5))*22*D;lyt=Math.max(-1,Math.min(1,dy/2.5))*22*D}
@@ -919,15 +1014,16 @@ const k=1-Math.exp(-dt/.09),kl=1-Math.exp(-dt/.35),y0=yaw,p0=pitch;yaw+=(tx-yaw)
 if(!rm){nb-=dt;if(nb<=0&&bt<0){bt=0;nb=Math.random()<.2?.3:.5+Math.random()*3}}
 let o=1;if(bt>=0){bt+=dt;const u=bt/.15;o=u<.4?1-u/.4:Math.min(1,(u-.4)/.6);if(u>=1)bt=-1}
 sq+=((ptr.down?1:0)-sq)*(1-Math.exp(-dt/.06));open=Math.min(o,1-sq*.8);
-const busy=Math.abs(yaw-y0)+Math.abs(pitch-p0)>2e-4||bt>=0||ptr.down||now-ptr.t<400;if(now-drew<(busy?15:32))return;drew=now;
+const busy=Math.abs(yaw-y0)+Math.abs(pitch-p0)>2e-4||bt>=0||ptr.down||now-ptr.t<400;if(now-drew<(busy?22:50))return;drew=now;
 const cp=Math.cos(pitch),fx=Math.sin(yaw)*cp,fy=Math.sin(pitch),fz=Math.cos(yaw)*cp,rl=Math.hypot(fz,fx)||1,rx=fz/rl,rz=-fx/rl,ux=fy*rz,uy=fz*rx-fx*rz,uz=-fy*rx;
 rot.set([rx,0,rz,ux,uy,uz,fx,fy,fz]);
 const W=cv.width,sa=90*D,st=64*D;let n=[Math.cos(sa)*Math.sin(st),Math.sin(sa)*Math.sin(st),Math.cos(st)];
 {const c=Math.cos(lx),s=Math.sin(lx);n=[c*n[0]+s*n[2],n[1],-s*n[0]+c*n[2]];const c2=Math.cos(-ly),s2=Math.sin(-ly);n=[n[0],c2*n[1]-s2*n[2],s2*n[1]+c2*n[2]]}
+{const zz=n[2],sg=zz<0?-1:1,z=Math.max(Math.abs(zz),.26)*sg,h=Math.hypot(n[0],n[1])||1,k=Math.sqrt(1-z*z)/h;n=[n[0]*k,n[1]*k,z]}
 const R=RAD*dpr,cx=W/2+Math.sin(clock*.53)*fl*.035*R,cy=W/2+Math.sin(clock*.8)*fl*.07*R;
 gl.uniform2f(U.uC,cx,W-cy);gl.uniform1f(U.uR,R);gl.uniform3f(U.uSN,n[0],n[1],n[2]);gl.uniform1f(U.uRi,.955);gl.uniform1f(U.uLip,.895);gl.uniform1f(U.uBR,.593);
 gl.uniform3f(U.uBC,0,rm?0:Math.sin(clock*.8-.9)*fl*.045,0);gl.uniformMatrix3fv(U.uRot,false,rot);gl.uniform4f(U.uEye,22.5*D,12*D,5*D,open);gl.uniform1f(U.uOpen,open);
-{const h=typeof S!=="undefined"&&S.set&&/^#[0-9a-f]{6}$/i.test(S.set.sc||"")?S.set.sc:"#1400F6";if(h!==ch){ch=h;const n=parseInt(h.slice(1),16);cl=[n>>16&255,n>>8&255,n&255].map(v=>Math.pow(v/255,2.2))}gl.uniform3f(U.BALL,cl[0],cl[1],cl[2])}gl.uniform1f(U.uFr,1);gl.uniform1f(U.uDpr,Math.max(dpr,1));gl.uniform1f(U.uT,rm?0:clock%100);gl.drawArrays(gl.TRIANGLES,0,3)}
+{const h=typeof S!=="undefined"&&S.set&&/^#[0-9a-f]{6}$/i.test(S.set.sc||"")?S.set.sc:"#1400F6";if(h!==ch){ch=h;const n=parseInt(h.slice(1),16);cl=[n>>16&255,n>>8&255,n&255].map(v=>Math.pow(v/255,2.2))}gl.uniform3f(U.BALL,cl[0],cl[1],cl[2])}gl.uniform1f(U.uFr,1);gl.uniform1f(U.uGl,1);gl.uniform2f(U.uHL,Math.max(-.28,Math.min(.28,yaw*.4)),Math.max(-.28,Math.min(.28,(pitch-10*D)*.4)));gl.uniform1f(U.uLm,document.documentElement.dataset.lum==="light"?1:0);gl.uniform1f(U.uDpr,Math.max(dpr,1));gl.uniform1f(U.uT,rm?0:clock%100);gl.drawArrays(gl.TRIANGLES,0,3)}
 requestAnimationFrame(loop)})();
 </script>
 <script>
@@ -1302,7 +1398,7 @@ const sTh=sp(0),sB=sp(0);let W=440,cx=0,cy=0,tc0=0,raf=0,last=0,dpr=1;const ANG=
 const act=()=>[...nav.querySelectorAll(".nv button")].findIndex(b=>b.classList.contains("on"));
 const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=nav.clientWidth||440;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);wake()};
 const wake=()=>{if(!raf){last=0;raf=requestAnimationFrame(frame)}};
-function frame(now){raf=0;const dt=last?Math.min((now-last)/1000,.1):0;last=now;
+function frame(now){raf=0;if(!nav.getClientRects().length)return;const dt=last?Math.min((now-last)/1000,.1):0;last=now;
 const drag=nav.classList.contains("drag");let tgt,amp=1;const a=act();
 if(drag){const r=nav.getBoundingClientRect();tgt=Math.atan2(cx-(r.left+r.width/2),(r.bottom+P-RAISE)-cy)*180/Math.PI}else tgt=a>=0?ANG[a]:0;
 if(!sB.x&&!sB.v)sTh.x=tgt;
@@ -1505,7 +1601,7 @@ const sim={x:0,v:0,target:0,dragging:false,raf:0,last:0};
 const drag={pid:-1,startX:0,suppress:false};
 const accents=ITEMS.map(i=>hexRgb(i.accent));
 const OPT={stiffness:140,liquid:1};
-let current=0,ready=false;
+let current=0,ready=false;const tcache=[];let gcache="";
 const reduced=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* One closed path: flat top edge interrupted by a socket of three tangent arcs
@@ -1537,10 +1633,10 @@ function paint(){
  bead.style.transform="translate3d("+s.x.toFixed(2)+"px,0,0) scale("+sx.toFixed(3)+","+(1/sx).toFixed(3)+")";
  let near=0,nd=Infinity;
  g.slots.forEach((slot,i)=>{const dx=Math.abs(s.x-slot);if(dx<nd){nd=dx;near=i}
-  tabs[i].style.setProperty("--mn-t",smooth(clamp(1-dx/(g.span*.55),0,1)).toFixed(3))});
+  const tv=smooth(clamp(1-dx/(g.span*.55),0,1)).toFixed(3);if(tv!==tcache[i]){tcache[i]=tv;tabs[i].style.setProperty("--mn-t",tv)}});
  const side=s.x>=g.slots[near]?1:-1,other=clamp(near+side,0,g.slots.length-1);
  const t=other===near?0:clamp(Math.abs(s.x-g.slots[near])/g.span,0,1);
- if(accents[near]&&accents[other])dock.style.setProperty("--mn-glow",mixRgb(accents[near],accents[other],t));
+ if(accents[near]&&accents[other]){const gv=mixRgb(accents[near],accents[other],t);if(gv!==gcache){gcache=gv;dock.style.setProperty("--mn-glow",gv)}}
 }
 function loop(now){
  const s=sim;s.raf=0;
@@ -1583,8 +1679,9 @@ function applyCurrent(){tabs.forEach((t,i)=>{t.setAttribute("aria-selected",i===
 function go(i){const b=document.querySelector('#nav .nv button[data-v="'+ITEMS[i].k+'"]');if(b&&!b.classList.contains("on"))b.click()}
 function select(i,focus){
  const n=(i+N)%N;current=n;applyCurrent();
- if(geo.slots[n]!==undefined)jumpTo(geo.slots[n],true);
- go(n);if(focus)tabs[n].focus();
+ window.__fxHold=performance.now()+900;
+ requestAnimationFrame(()=>setTimeout(()=>{go(n);requestAnimationFrame(()=>{if(geo.slots[n]!==undefined)jumpTo(geo.slots[n],true)})},0));
+ if(focus)tabs[n].focus();
 }
 /* follow the app's own navigation (Home buttons, "Plan schedule", etc.) */
 function sync(){
@@ -1635,7 +1732,7 @@ const lumOf=h=>{const c=hexRgb(h);return .299*c[0]+.587*c[1]+.114*c[2]};
 const cur=()=>{const s=(typeof S!=="undefined"&&S.set)||{};return{t:s.theme==="solid"?"solid":"pond",bg:okHex(s.bg)?s.bg.toLowerCase():DEF}};
 let applied="";
 function apply(){
- const c=cur(),key=c.t+c.bg;if(key===applied)return;applied=key;
+ const c=cur(),key=c.t+c.bg;if(key===applied)return;applied=key;{const nv=document.getElementById("nav");if(nv){nv.classList.add("wk");nv.classList.remove("wk")}}
  const meta=document.querySelector('meta[name="theme-color"]');
  if(c.t==="solid"){
   const light=lumOf(c.bg)>=150;
