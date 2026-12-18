@@ -47,7 +47,7 @@ label{font-size:12px;color:var(--mut);font-weight:600}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{border:2px solid #fff;box-shadow:0 0 0 1px #9ccbef;border-radius:14px;padding:7px;min-height:90px;cursor:pointer;font-size:12px;background:linear-gradient(#fff,#e6f4ff);transition:.2s}.day:hover{transform:translateY(-2px)}
 .day.sel{box-shadow:0 0 0 2px #2f9bee,0 0 16px #7fd6ff}.day.t b{color:#e0488f}.chip{display:block;background:var(--gb);color:#fff;border-radius:8px;padding:0 5px;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal div{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:12px;background:#ffffffaa;border:1px solid #cfe6f8}.cal .on{background:var(--gg);color:#fff;border-color:#3a9a10;font-weight:700;text-shadow:0 1px 1px #0005}
-#modal{position:fixed;inset:0;background:#0a3a7a77;backdrop-filter:blur(5px);display:none;place-items:center;z-index:9;padding:16px}#modal.show{display:grid}
+#modal{position:fixed;inset:0;background:#0a3a7a77;backdrop-filter:blur(5px);display:none;place-items:center;z-index:9;padding:16px}#modal.show{display:grid}#modal{z-index:20}
 #modal>div{background:linear-gradient(#fff,#e8f5ff);border:2px solid #fff;box-shadow:0 0 0 1px #5b9bd5,0 24px 60px #0a3a7a77;border-radius:16px;padding:0 20px 20px;width:min(480px,100%);max-height:90vh;overflow:auto}
 #mb::before{content:"FitFlow";display:block;margin:0 -20px 14px;padding:8px 16px;color:#fff;font-weight:600;text-shadow:0 1px 2px #0a3a7a;background:linear-gradient(#a6dcff,#4aa6f5 48%,#1f7fe0 52%,#5cbcff);position:sticky;top:0;z-index:2}
 .empty{text-align:center;color:var(--mut);padding:24px}.timer{font:400 54px/1.2 var(--fd);text-align:center;font-variant-numeric:tabular-nums;color:#2a8ae8;-webkit-text-stroke:5px #fff;paint-order:stroke fill;text-shadow:0 3px 0 #9bd3ff,0 0 18px #8fdcff}
@@ -482,9 +482,24 @@ function vFriends(){const F=window.FF,h=`<h1>Profile</h1><p class="sub">Your pro
 /* ============ KEEP SCREEN ON + WALK/RUN GPS TRACKER ============ */
 /* Wake Lock keeps the screen awake. The browser drops it when the tab is hidden, so we ask again when we come back. */
 /* activity types for the timer: you must pick one before starting; it becomes the History category */
-const ACT=[["Workout",IX.dumbbell],["Yoga",IX.yoga],["Run",IX.run],["Walk",IX.walk],["Boxing",IX.glove],["Muay Thai",IX.bolt],["Cycling",IX.bike],["Swimming",IX.swim],["Pilates",IX.mat],["Stretching",IX.stretch],["Dance",IX.music],["Other",IX.star]];
+const ACT0=[["Workout",IX.dumbbell],["Yoga",IX.yoga],["Run",IX.run],["Walk",IX.walk],["Boxing",IX.glove],["Muay Thai",IX.bolt],["Cycling",IX.bike],["Swimming",IX.swim],["Pilates",IX.mat],["Stretching",IX.stretch],["Dance",IX.music],["Other",IX.star]];
 /* ===== ACTIVITY CAROUSEL: 3D curved-lens WebGL carousel for "Choose your activity" (Timer page + floating panel) =====
    Plain cards by default; each card can get your own photo (stored on this device in IndexedDB "fitflow-actimg"). */
+const ACT=[];
+function axs(){const x=S.ax&&typeof S.ax==="object"?S.ax:(S.ax={});if(!Array.isArray(x.add))x.add=[];if(!Array.isArray(x.rm))x.rm=[];return x}
+/* default cards (minus removed ones) + your own cards, then the "Other" add-card always last */
+function actBuild(useS){const x=useS?axs():{add:[],rm:[]};ACT.length=0;ACT0.forEach(a=>{if(a[0]!=="Other"&&!x.rm.includes(a[0]))ACT.push(a)});x.add.forEach(n=>ACT.push([n,IX.star]));ACT.push(["Other",IX.star,"add"])}
+actBuild(false);
+function acxAdd(){modal('<h2>Add your own card</h2><label>Activity name</label><input name="name" maxlength="20" placeholder="e.g. Badminton, Climbing, HIIT" required autofocus>'+foot(),o=>{
+ const n=(o.name||"").trim().replace(/\s+/g," ");
+ if(!n){toast("Enter a name");return false}
+ if(/^other$/i.test(n)||ACT.some(a=>a[0].toLowerCase()===n.toLowerCase())){toast("That card already exists");return false}
+ const x=axs(),base=ACT0.find(a=>a[0]!=="Other"&&a[0].toLowerCase()===n.toLowerCase());let fin=n;
+ if(base&&x.rm.includes(base[0])){x.rm=x.rm.filter(r=>r!==base[0]);fin=base[0]}else x.add.push(n);
+ save();ACX.rebuild(fin);if(!(W.sec>0)){W.act=fin;if(view==="mode")render();ACX.sync()}toast("Card added ✓")})}
+function acxRemove(nm){if(W.sec>0&&W.act===nm)return toast("Reset the timer first");
+ cfm("Remove the “"+nm+"” card?",()=>{const x=axs();if(ACT0.some(a=>a[0]===nm)){if(!x.rm.includes(nm))x.rm.push(nm)}else x.add=x.add.filter(a=>a!==nm);
+  if(W.act===nm)W.act="";save();ACX.setImg(nm,null);ACX.rebuild();if(view==="mode")render();ACX.sync();toast("Card removed")})}
 function acxPick(c){if(W.sec>0&&W.act!==c){toast("Reset the timer to change activity");return false}W.act=c;if(view==="mode")render();ACX.sync();return true}
 const ACX=(function(){
 const VERT="attribute vec2 aPos;uniform vec2 uRes;uniform vec2 uSize;uniform float uX;uniform float uBend;uniform float uVel;uniform float uIntro;varying vec2 vUv;varying float vX;"+
@@ -499,7 +514,7 @@ const wrap=(i,n)=>n>0?((i%n)+n)%n:0;
 const offsetOf=(i,pos,n)=>n<=0?0:wrap(i-pos+n/2,n)-n/2;
 const restFor=(pos,v,max=3)=>Math.round(pos+Math.max(-max,Math.min(max,v*.18)));
 const springStep=(p,v,t,dt,o=11)=>{const a=(t-p)*o*o-v*2*o,nv=v+a*dt;return[p+nv*dt,nv]};
-const all=[],inst={},imgs={},icons={},cache=new Map();
+const all=[],inst={},imgs={},icons={},cache=new Map();let axSig="";
 const accent=()=>{const v=(getComputedStyle(document.documentElement).getPropertyValue("--acc")||"").trim();return /^#[0-9a-f]{3,8}$|^rgb/i.test(v)?v:"#7fd6ff"};
 const fam=()=>getComputedStyle(document.body).fontFamily||"system-ui,sans-serif";
 const loadImg=src=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=src});
@@ -512,55 +527,67 @@ function purge(name){[...cache.keys()].forEach(k=>{if(k.startsWith(name+"|"))cac
 function refreshName(name){const ix=ACT.findIndex(a=>a[0]===name);all.forEach(i=>i.up(ix))}
 function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
 /* one card face: plain dark glass + icon + name, or your photo + name; ring and check when selected */
-function card(name,sel,ac){
- const im=imgs[name],key=name+"|"+(sel?1:0)+"|"+(im?1:0)+"|"+ac;let c=cache.get(key);if(c)return c;
+function card(name,sel,ac,add){
+ const im=add?null:imgs[name],key=name+"|"+(sel?1:0)+"|"+(im?1:0)+"|"+ac+"|"+(add?1:0);let c=cache.get(key);if(c)return c;
  c=document.createElement("canvas");c.width=TW;c.height=TH;const x=c.getContext("2d");
  if(im){const s=Math.max(TW/im.naturalWidth,TH/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;x.drawImage(im,(TW-w)/2,(TH-h)/2,w,h);
   const g=x.createLinearGradient(0,TH*.55,0,TH);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,.74)");x.fillStyle=g;x.fillRect(0,0,TW,TH)}
  else{const g=x.createLinearGradient(0,0,TW,TH);g.addColorStop(0,"#3a4150");g.addColorStop(1,"#15181e");x.fillStyle=g;x.fillRect(0,0,TW,TH);
   const h=x.createRadialGradient(TW/2,TH*.38,8,TW/2,TH*.38,TW*.62);h.addColorStop(0,"rgba(255,255,255,.16)");h.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=h;x.fillRect(0,0,TW,TH);
-  const ic=icons[name];if(ic&&ic.complete&&ic.naturalWidth){const s=150;x.globalAlpha=.92;x.drawImage(ic,(TW-s)/2,TH*.38-s/2,s,s);x.globalAlpha=1}}
+  if(add){x.setLineDash([14,12]);x.lineWidth=5;x.strokeStyle="rgba(255,255,255,.45)";rr(x,18,18,TW-36,TH-36,22);x.stroke();x.setLineDash([]);
+   const cx=TW/2,cy=TH*.38;x.strokeStyle="#fff";x.globalAlpha=.92;x.lineWidth=9;x.lineCap="round";x.beginPath();x.arc(cx,cy,56,0,Math.PI*2);x.stroke();
+   x.beginPath();x.moveTo(cx-24,cy);x.lineTo(cx+24,cy);x.moveTo(cx,cy-24);x.lineTo(cx,cy+24);x.stroke();x.globalAlpha=1}
+  else{const ic=icons[name]||icons.__c;if(ic&&ic.complete&&ic.naturalWidth){const s=150;x.globalAlpha=.92;x.drawImage(ic,(TW-s)/2,TH*.38-s/2,s,s);x.globalAlpha=1}}}
  let fs=44;x.font="600 "+fs+"px "+fam();while(x.measureText(name).width>TW-52&&fs>20){fs-=2;x.font="600 "+fs+"px "+fam()}
+ if(add){x.fillStyle="rgba(255,255,255,.7)";x.textAlign="center";x.font="500 24px "+fam();x.fillText("Add your own",TW/2,TH-88);x.font="600 "+fs+"px "+fam()}
  x.fillStyle="#fff";x.textAlign="center";x.textBaseline="alphabetic";x.shadowColor="rgba(0,0,0,.55)";x.shadowBlur=10;x.fillText(name,TW/2,TH-42);x.shadowBlur=0;
  if(sel){x.lineWidth=12;x.strokeStyle=ac;rr(x,6,6,TW-12,TH-12,22);x.stroke();
-  x.fillStyle=ac;x.beginPath();x.arc(TW-46,46,24,0,Math.PI*2);x.fill();
-  x.strokeStyle="#0b0c0f";x.lineWidth=5;x.lineCap="round";x.lineJoin="round";x.beginPath();x.moveTo(TW-57,46);x.lineTo(TW-48,56);x.lineTo(TW-34,37);x.stroke()}
+  x.fillStyle=ac;x.beginPath();x.arc(46,46,24,0,Math.PI*2);x.fill();
+  x.strokeStyle="#0b0c0f";x.lineWidth=5;x.lineCap="round";x.lineJoin="round";x.beginPath();x.moveTo(35,46);x.lineTo(44,56);x.lineTo(58,37);x.stroke()}
+ if(!add){x.fillStyle="rgba(10,12,16,.62)";x.beginPath();x.arc(TW-44,44,28,0,Math.PI*2);x.fill();x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=3;x.stroke();
+  x.strokeStyle="#fff";x.lineWidth=6;x.lineCap="round";x.beginPath();x.moveTo(TW-54,34);x.lineTo(TW-34,54);x.moveTo(TW-34,34);x.lineTo(TW-54,54);x.stroke()}
  cache.set(key,c);return c}
 function grid(sx,sy){const o=[];for(let y=0;y<sy;y++)for(let x=0;x<sx;x++){const x0=x/sx,x1=(x+1)/sx,y0=y/sy,y1=(y+1)/sy;o.push(x0,y0,x1,y0,x0,y1,x0,y1,x1,y0,x1,y1)}return new Float32Array(o)}
 async function fromFile(file){const u=URL.createObjectURL(file);try{const im=await loadImg(u),c=document.createElement("canvas");c.width=480;c.height=600;const x=c.getContext("2d"),s=Math.max(480/im.naturalWidth,600/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;x.drawImage(im,(480-w)/2,(600-h)/2,w,h);return c.toDataURL("image/jpeg",.86)}finally{URL.revokeObjectURL(u)}}
 async function setImg(name,url){
  if(url){imgs[name]=await loadImg(url);try{await idb.put(name,url)}catch(e){toast("Photo kept for this session only")}}
  else{delete imgs[name];try{await idb.del(name)}catch(e){}}
+ try{window.cloudImg&&cloudImg(name,url)}catch(e){}
  purge(name);refreshName(name)}
 
 function create(kind){
- const n=ACT.length,root=document.createElement("div");root.className="acx";root.dataset.k=kind;root.tabIndex=0;
+ let n=ACT.length;const root=document.createElement("div");root.className="acx";root.dataset.k=kind;root.tabIndex=0;
  root.setAttribute("role","group");root.setAttribute("aria-roledescription","carousel");root.setAttribute("aria-label","Choose your activity");
  const ar=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
- root.innerHTML='<div class="acx-st"><canvas class="acx-cv" aria-hidden="true"></canvas><button type="button" class="acx-ar l" aria-label="Previous activity">'+ar("M15 5l-7 7 7 7")+'</button><button type="button" class="acx-ar r" aria-label="Next activity">'+ar("M9 5l7 7-7 7")+'</button></div><div class="acx-cap" aria-live="polite"><b></b><span></span></div><div class="acx-ph"><button type="button" class="btn g s" data-ph="up">Add photo</button><button type="button" class="btn g s" data-ph="rm">Remove photo</button><input type="file" accept="image/*"></div>';
- const I={root,sync(){},kick(){},up(){}},cv=root.querySelector("canvas"),stage=root.querySelector(".acx-st");
+ root.innerHTML='<div class="acx-st"><canvas class="acx-cv" aria-hidden="true"></canvas><button type="button" class="acx-ar l" aria-label="Previous activity">'+ar("M15 5l-7 7 7 7")+'</button><button type="button" class="acx-ar r" aria-label="Next activity">'+ar("M9 5l7 7-7 7")+'</button></div><div class="acx-cap" aria-live="polite"><b></b><span></span></div><div class="acx-ph"><button type="button" class="btn g s" data-ph="up">Add photo</button><button type="button" class="btn g s" data-ph="rm">Remove photo</button><button type="button" class="btn g s" data-ph="rs">Restore removed</button><input type="file" accept="image/*"></div>';
+ const I={root,sync(){},kick(){},up(){},reup(){},reload(){}},cv=root.querySelector("canvas"),stage=root.querySelector(".acx-st");
  const gl=cv.getContext("webgl",{premultipliedAlpha:true,antialias:true,alpha:true});
  let prog=null;
  if(gl){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VERT));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FRAG));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))prog=null}
  if(!gl||!prog){/* no WebGL: fall back to the old chips */
-  const paint=()=>{root.className="acx-fb";root.innerHTML='<div class="row" style="flex-wrap:wrap;gap:6px">'+ACT.map(([a,i])=>'<button type="button" class="btn '+(W.act===a?"":"g")+' s" data-acx-n="'+a+'">'+i+" "+a+"</button>").join("")+"</div>"};
-  paint();root.addEventListener("click",e=>{const b=e.target.closest("[data-acx-n]");if(b)acxPick(b.dataset.acxN)});I.sync=paint;return I}
- const capB=root.querySelector(".acx-cap b"),capS=root.querySelector(".acx-cap span"),bUp=root.querySelector('[data-ph="up"]'),bRm=root.querySelector('[data-ph="rm"]'),fi=root.querySelector("input"),
+  const paint=()=>{root.className="acx-fb";root.innerHTML='<div class="row" style="flex-wrap:wrap;gap:6px">'+ACT.map(([a,i,k],ix)=>'<button type="button" class="btn '+(W.act===a&&k!=="add"?"":"g")+' s" data-acx-i="'+ix+'">'+(k==="add"?"+ ":i+" ")+esc(a)+"</button>").join("")+"</div>"};
+  paint();root.addEventListener("click",e=>{const b=e.target.closest("[data-acx-i]");if(b){const it=ACT[+b.dataset.acxI];if(it)it[2]==="add"?acxAdd():acxPick(it[0])}});I.sync=paint;return I}
+ const capB=root.querySelector(".acx-cap b"),capS=root.querySelector(".acx-cap span"),bUp=root.querySelector('[data-ph="up"]'),bRm=root.querySelector('[data-ph="rm"]'),bRs=root.querySelector('[data-ph="rs"]'),fi=root.querySelector("input"),
   bPrev=root.querySelector(".acx-ar.l"),bNext=root.querySelector(".acx-ar.r"),reduced=matchMedia("(prefers-reduced-motion: reduce)"),bend=.5;
  gl.useProgram(prog);
  const mesh=grid(36,12),buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,mesh,gl.STATIC_DRAW);
  const loc=gl.getAttribLocation(prog,"aPos");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
  const u={};["uRes","uSize","uX","uBend","uVel","uIntro","uTex"].forEach(k=>u[k]=gl.getUniformLocation(prog,k));
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
- let sel=ACT.findIndex(a=>a[0]===W.act),ac=accent();
- const tex=ACT.map(([nm],i)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+ const selIx=()=>ACT.findIndex(a=>a[0]===W.act&&a[2]!=="add");
+ let sel=selIx(),ac=accent(),names=ACT.map(a=>a[0]);
+ let tex=[];
+ const mkTex=()=>{tex.forEach(t=>gl.deleteTexture(t));tex=ACT.map(([nm,,k],i)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
   [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([p,v])=>gl.texParameteri(gl.TEXTURE_2D,p,v));
-  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,card(nm,i===sel,ac));return t});
- const upload=i=>{if(i<0||i>=n)return;gl.bindTexture(gl.TEXTURE_2D,tex[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,card(ACT[i][0],i===sel,ac))};
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,card(nm,i===sel,ac,k==="add"));return t})};
+ mkTex();
+ const upload=i=>{if(i<0||i>=n)return;gl.bindTexture(gl.TEXTURE_2D,tex[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,card(ACT[i][0],i===sel,ac,ACT[i][2]==="add"))};
  const uploadAll=()=>{for(let i=0;i<n;i++)upload(i)};
  let SW=0,SH=0,dpr=1,cw=1,ch=1,gap=1,pos=Math.max(0,sel),vel=0,target=pos,intro=reduced.matches?1:0,introStart=-1,
   dragging=false,dragX=0,dragPos=0,lastX=0,lastT=0,flick=0,downT=0,downX=0,downY=0,moved=0,raf=0,last=0,visible=false,current=wrap(Math.round(pos),n),disposed=false;
- function updateCap(){const nm=ACT[current][0],on=W.act===nm;capB.textContent=nm;capS.textContent=on?"Selected ✓":"Tap the card to select";bUp.textContent=imgs[nm]?"Change photo":"Add photo";bRm.style.display=imgs[nm]?"":"none"}
+ function updateCap(){const it=ACT[current]||ACT[0],nm=it[0],add=it[2]==="add",on=!add&&W.act===nm;let rm=0;try{rm=axs().rm.length}catch(e){}
+  capB.textContent=nm;capS.textContent=add?"Tap the card to add your own":on?"Selected ✓":"Tap the card to select";
+  bUp.style.display=add?"none":"";bUp.textContent=imgs[nm]?"Change photo":"Add photo";bRm.style.display=!add&&imgs[nm]?"":"none";bRs.style.display=rm?"":"none";bRs.textContent="Restore removed ("+rm+")"}
  const resize=(w,h)=>{if(w<2||h<2)return;SW=w;SH=h;dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
   ch=Math.round(Math.min(h*.6,w*(w<520?.5:.3)*1.25));cw=Math.round(ch*.8);gap=cw*.14;gl.viewport(0,0,cv.width,cv.height);kick()};
  function draw(){gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(u.uRes,SW,SH);gl.uniform2f(u.uSize,cw,ch);gl.uniform1f(u.uBend,bend);
@@ -576,27 +603,34 @@ function create(kind){
   if(settled){pos=target;draw();last=0}else if(visible)raf=requestAnimationFrame(frame)}
  function kick(){if(!raf&&visible&&!disposed&&SW)raf=requestAnimationFrame(frame)}
  const go=d=>{target=Math.round(target)+d;kick()};
- function hit(px,py){const step=cw+gap;let best=-1,bd=1e9;for(let i=0;i<n;i++){const d=offsetOf(i,pos,n),x=d*step,xx=Math.min(1.4,Math.abs(x)/(SW/2)),sx=1-.06*bend*xx*xx,sy=1+bend*xx*xx;
-  if(Math.abs(px-x*sx)<cw*sx/2&&Math.abs(py)<ch*sy/2&&Math.abs(d)<bd){bd=Math.abs(d);best=i}}return best}
+ function hit(px,py){const step=cw+gap;let best=null,bd=1e9;for(let i=0;i<n;i++){const d=offsetOf(i,pos,n),x=d*step,xx=Math.min(1.4,Math.abs(x)/(SW/2)),sx=1-.06*bend*xx*xx,sy=1+bend*xx*xx,lx=px-x*sx;
+  if(Math.abs(lx)<cw*sx/2&&Math.abs(py)<ch*sy/2&&Math.abs(d)<bd){bd=Math.abs(d);best={i,d,lx,ly:py,sx,sy}}}return best}
  const onDown=e=>{if(e.button!==0)return;dragging=true;dragX=lastX=downX=e.clientX;downY=e.clientY;lastT=downT=e.timeStamp;dragPos=pos;flick=0;moved=0;try{cv.setPointerCapture(e.pointerId)}catch(_){}kick()};
  const onMove=e=>{if(!dragging)return;const step=cw+gap;moved=Math.max(moved,Math.abs(e.clientX-downX)+Math.abs(e.clientY-downY));
   const dts=Math.max(1,e.timeStamp-lastT)/1000;flick=flick*.6+(-(e.clientX-lastX)/step/dts)*.4;vel=flick;lastX=e.clientX;lastT=e.timeStamp;pos=dragPos-(e.clientX-dragX)/step;kick()};
  const onUp=e=>{if(!dragging)return;dragging=false;
   if(e.type==="pointerup"&&moved<7&&e.timeStamp-downT<600){const r=cv.getBoundingClientRect(),h=hit(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);
-   if(h>=0){vel=0;target=Math.round(pos+offsetOf(h,pos,n));acxPick(ACT[h][0])}else target=Math.round(pos);kick();return}
+   if(h){const it=ACT[h.i];
+    if(it[2]!=="add"&&Math.abs(h.d)<.6){const bx=((TW-44)/TW-.5)*cw*h.sx,by=(44/TH-.5)*ch*h.sy;if(Math.hypot(h.lx-bx,h.ly-by)<17){target=Math.round(pos);kick();acxRemove(it[0]);return}}
+    vel=0;target=Math.round(pos+h.d);if(it[2]==="add")acxAdd();else acxPick(it[0])}else target=Math.round(pos);kick();return}
   target=restFor(pos,flick);vel=flick;kick()};
  cv.addEventListener("pointerdown",onDown);cv.addEventListener("pointermove",onMove);cv.addEventListener("pointerup",onUp);cv.addEventListener("pointercancel",onUp);
- root.addEventListener("keydown",e=>{if(e.target!==root)return;if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);else if(e.key==="Enter"||e.key===" ")acxPick(ACT[current][0]);else return;e.preventDefault()});
+ root.addEventListener("keydown",e=>{if(e.target!==root)return;if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);else if(e.key==="Enter"||e.key===" "){const it=ACT[current];it[2]==="add"?acxAdd():acxPick(it[0])}else if(e.key==="Delete"||e.key==="Backspace"){const it=ACT[current];if(it[2]!=="add")acxRemove(it[0])}else return;e.preventDefault()});
  bPrev.addEventListener("click",()=>go(-1));bNext.addEventListener("click",()=>go(1));
  bUp.addEventListener("click",()=>fi.click());
  fi.addEventListener("change",async()=>{const f=fi.files&&fi.files[0];fi.value="";if(!f)return;const nm=ACT[current][0];try{await setImg(nm,await fromFile(f));toast("Photo added to "+nm+" ✓")}catch(err){toast("Couldn’t read that image")}});
+ bRs.addEventListener("click",()=>{const x=axs();x.rm=[];save();ACX.rebuild();toast("Cards restored")});
  bRm.addEventListener("click",async()=>{const nm=ACT[current][0];await setImg(nm,null);toast("Photo removed")});
  reduced.addEventListener&&reduced.addEventListener("change",()=>kick());
  new ResizeObserver(es=>{const r=es[0].contentRect;resize(r.width,r.height)}).observe(stage);
  new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)kick()}).observe(root);
  I.kick=kick;
  I.up=i=>{upload(i);updateCap();kick()};
- I.sync=()=>{const a=accent(),s=ACT.findIndex(x=>x[0]===W.act);let re=false;
+ I.reup=()=>{uploadAll();kick()};
+ I.reload=focus=>{const prevName=names[wrap(Math.round(pos),names.length)];n=ACT.length;sel=selIx();mkTex();
+  let idx=focus?ACT.findIndex(a=>a[0]===focus):-1;const pi=ACT.findIndex(a=>a[0]===prevName);
+  if(idx<0)idx=pi>=0?pi:Math.min(current,n-1);pos=pi>=0?pi:idx;target=idx;vel=0;current=wrap(Math.round(pos),n);names=ACT.map(a=>a[0]);updateCap();kick()};
+ I.sync=()=>{const a=accent(),s=selIx();let re=false;
   if(a!==ac){ac=a;re=true}
   if(s!==sel){const o=sel;sel=s;if(!re){upload(o);upload(s)}
    if(s>=0&&!dragging){target=Math.round(target)+Math.round(offsetOf(s,Math.round(target),n))}}
@@ -604,14 +638,17 @@ function create(kind){
  updateCap();
  return I}
 /* preload icons (white strokes) and saved photos */
-ACT.forEach(([nm,svg])=>{const im=new Image(),inner=svg.replace(/^<svg[^>]*>/,"").replace(/<\/svg>\s*$/,"");
- im.onload=()=>{purge(nm);refreshName(nm)};
- im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="300" height="300" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'+inner+"</svg>");icons[nm]=im});
-idb.all().then(o=>Object.keys(o).forEach(k=>loadImg(o[k]).then(im=>{imgs[k]=im;purge(k);refreshName(k)}).catch(()=>{}))).catch(()=>{});
-document.fonts&&document.fonts.ready.then(()=>{cache.clear();all.forEach(i=>i.up(-1))});
+const mkIcon=(key,svg)=>{const im=new Image(),inner=svg.replace(/^<svg[^>]*>/,"").replace(/<\/svg>\s*$/,"");
+ im.onload=()=>{if(key==="__c"){cache.clear();all.forEach(i=>i.reup())}else{purge(key);refreshName(key)}};
+ im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="300" height="300" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'+inner+"</svg>");icons[key]=im};
+ACT0.forEach(([nm,svg])=>mkIcon(nm,svg));mkIcon("__c",IX.star);
+window.FFIMG={imgs,idb,purge,refreshName,loadImg};idb.all().then(o=>Object.keys(o).forEach(k=>loadImg(o[k]).then(im=>{imgs[k]=im;purge(k);refreshName(k)}).catch(()=>{}))).catch(()=>{});
+document.fonts&&document.fonts.ready.then(()=>{cache.clear();all.forEach(i=>i.reup())});
 return{
- mount(){document.querySelectorAll("[data-acx]").forEach(el=>{const k=el.dataset.acx;let i=inst[k];if(!i){i=inst[k]=create(k);all.push(i)}if(i.root.parentNode!==el){el.appendChild(i.root);i.sync();i.kick()}})},
- sync(){all.forEach(i=>i.sync())}}})();
+ mount(){const sg=JSON.stringify(axs());if(sg!==axSig){axSig=sg;actBuild(true);all.forEach(i=>i.reload())}
+  document.querySelectorAll("[data-acx]").forEach(el=>{const k=el.dataset.acx;let i=inst[k];if(!i){i=inst[k]=create(k);all.push(i)}if(i.root.parentNode!==el){el.appendChild(i.root);i.sync();i.kick()}})},
+ sync(){all.forEach(i=>i.sync())},
+ rebuild(focus){axSig=JSON.stringify(axs());actBuild(true);all.forEach(i=>i.reload(focus))},setImg}})();
 
 let HC="All";/* History filter: "All" or a workout category */
 function histChips(){const c=[...new Set(S.h.map(x=>x.cat))];if(!c.includes(HC))HC="All";return c.length>1?`<div class="row" style="flex-wrap:wrap;gap:6px;margin:8px 0">${["All",...c].map(k=>`<button class="btn ${k===HC?"":"g"} s" data-a="hcat" data-c="${esc(k)}">${esc(k)}</button>`).join("")}</div>`:""}
@@ -730,7 +767,7 @@ let S={v:[],sch:[],mix:[],rt:{},h:[],cc:[],set:{name:"",goal:4}},view="dash",sel
 /* ---------- storage ---------- */
 let st;function save(){clearTimeout(st);st=setTimeout(async()=>{const j=JSON.stringify(S);try{localStorage.setItem("fitflow",j)}catch(e){}
  try{if(uref)await uref.set({json:j})}catch(e){toast("Failed to save to cloud – saved locally")}
- try{window.ffSync&&ffSync()}catch(e){}},500)}
+ try{window.ffSync&&ffSync()}catch(e){}try{window.ffPush&&ffPush()}catch(e){}},500)}
 async function load(){try{const u=await claude.use("user");db=await claude.use("db");if(u&&db){const id=await u.id();uref=db.collection("data/users/"+id).doc("fitflow");
  const r=await Promise.race([uref.get(),new Promise((_,j)=>setTimeout(j,8000))]);if(r.exists){S=Object.assign(S,JSON.parse(r.data().json));loaded=true}}}catch(e){}
  if(!loaded)try{const l=localStorage.getItem("fitflow");if(l)S=Object.assign(S,JSON.parse(l))}catch(e){}
@@ -1208,7 +1245,7 @@ const V="10.12.2",G="https://www.gstatic.com/firebasejs/"+V+"/";
 const {initializeApp}=await import(G+"firebase-app.js");
 const A=await import(G+"firebase-auth.js"), D=await import(G+"firebase-firestore.js");
 const app=initializeApp(firebaseConfig),auth=A.getAuth(app),db=D.getFirestore(app);
-const {doc,getDoc,setDoc,updateDoc,deleteDoc,onSnapshot,collection,query,where,arrayUnion,arrayRemove}=D;
+const {doc,getDoc,setDoc,updateDoc,deleteDoc,onSnapshot,collection,query,where,arrayUnion,arrayRemove}=D;window.FFX={A,D,auth,db};
 const pid=(a,b)=>[a,b].sort().join("_");           // friendship id = both uids sorted
 const FF=window.FF={ready:true,user:null,profile:null,list:[],subs:{},pushed:new Set()};
 const redraw=()=>{if(typeof view!=="undefined"&&(view==="fr"||view==="dash"))render()};
@@ -1384,7 +1421,7 @@ function toggle(){
  au.paused?au.play().catch(()=>{}):au.pause()
 }
 async function del(i){
- const s=songs[i];try{await DB.t("readwrite",o=>o.delete(s.id))}catch(e){}
+ const s=songs[i];try{await DB.t("readwrite",o=>o.delete(s.id))}catch(e){}try{window.cloudSongDel&&cloudSongDel(s.id)}catch(_){}
  if(i===cur){au.pause();au.removeAttribute("src");if(url){URL.revokeObjectURL(url);url=""}cur=-1}else if(i<cur)cur--;
  songs.splice(i,1);ui()
 }
@@ -1398,7 +1435,7 @@ async function add(files){
  for(const f of files){
   const e=ext(f.name);if(!(f.type||"").startsWith("audio/")&&!MIME[e])continue;
   const s={id:Date.now()+"-"+Math.random().toString(36).slice(2,7),name:f.name,title:title(f.name),type:f.type||MIME[e],blob:f,added:Date.now()+n};
-  try{await DB.t("readwrite",o=>o.put(s));songs.push(s);n++}catch(er){say("Storage full or blocked");break}
+  try{await DB.t("readwrite",o=>o.put(s));songs.push(s);n++;try{window.cloudSong&&cloudSong(s)}catch(_){}}catch(er){say("Storage full or blocked");break}
  }
  if(n){say(n+" song"+(n>1?"s":"")+" added ✓");try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
  else say("No audio files found");
@@ -1431,7 +1468,7 @@ if("mediaSession" in navigator){const M=navigator.mediaSession,h=(a,f)=>{try{M.s
  h("seekto",d=>{if(d.seekTime!=null)au.currentTime=d.seekTime});
  h("seekbackward",d=>{au.currentTime=Math.max(0,au.currentTime-(d.seekOffset||10))});
  h("seekforward",d=>{au.currentTime=Math.min(au.duration||1e9,au.currentTime+(d.seekOffset||10))})}
-ui();load();
+window.FFMUS={DB,reload:()=>load()};ui();load();
 })();
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
@@ -1936,4 +1973,71 @@ window.navSync=function(){if(prevSync)prevSync.apply(this,arguments);apply();syn
 apply();sync();
 })();
 </script>
+<script type="module">
+/* ===== FitFlow cloud sync: progress + card photos + songs -> Firestore users/{uid}/(sync|songs) ===== */
+const waitFor=async f=>{for(let i=0;i<300;i++){const v=f();if(v)return v;await new Promise(r=>setTimeout(r,100))}return null};
+const X=await waitFor(()=>window.FFX);
+if(X){
+const {A,D,auth,db}=X,{doc,getDoc,setDoc,deleteDoc,collection,getDocs,query,where}=D;
+const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}},LW=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const tst=t=>{try{toast(t)}catch(e){}};
+let U=null,synced=false,tm,running=false,lastRun=0;
+const col=n=>collection(db,"users",U.uid,n),dref=(n,id)=>doc(db,"users",U.uid,n,id);
+const b64=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const stamp=()=>+LS("fitflow-t")||0;
+const snapshot=()=>{const o=JSON.parse(JSON.stringify(S));o.v=(o.v||[]).filter(v=>!v.bid&&!v.tmp&&!/^blob:/.test(v.src||""));return JSON.stringify(o)};
+
+/* ---- progress / settings / schedule / history ---- */
+window.ffPush=()=>{if(!U||!synced)return;LW("fitflow-dirty","1");clearTimeout(tm);
+ tm=setTimeout(async()=>{const t=Date.now();try{await setDoc(dref("sync","state"),{json:snapshot(),t});LW("fitflow-t",t);try{localStorage.removeItem("fitflow-dirty")}catch(e){}}catch(e){console.warn(e);tst("Cloud sync failed – will retry")}},1500)};
+async function applyRemote(d,first){
+ const R=JSON.parse(d.json),keep=(S.v||[]).filter(v=>v.bid),localH=S.h||[];
+ S=Object.assign({v:[],sch:[],mix:[],rt:{},h:[],cc:[],set:{name:"",goal:4}},R);
+ S.v=(S.v||[]).concat(keep);
+ if(first){const ids=new Set((S.h||[]).map(x=>x.id));localH.forEach(x=>{if(!ids.has(x.id))S.h.push(x)})}
+ LW("fitflow",JSON.stringify(S));LW("fitflow-t",d.t);
+ try{syncCats()}catch(e){}try{await hydrate()}catch(e){}render()}
+
+/* ---- card photos ---- */
+const imgId=n=>"i_"+b64(n);
+window.cloudImg=async(name,url)=>{if(!U)return;try{const r=dref("sync",imgId(name));if(url)await setDoc(r,{kind:"img",name,url,t:Date.now()});else await deleteDoc(r)}catch(e){console.warn(e)}};
+async function pullImages(){const I=window.FFIMG;if(!I)return;const qs=await getDocs(query(col("sync"),where("kind","==","img"))),remote=new Set();
+ for(const d of qs.docs){const {name,url}=d.data();remote.add(name);if(I.imgs[name])continue;
+  try{I.imgs[name]=await I.loadImg(url);await I.idb.put(name,url);I.purge(name);I.refreshName(name)}catch(e){console.warn(e)}}
+ const loc=await I.idb.all();for(const k in loc)if(!remote.has(k))await cloudImg(k,loc[k])}
+
+/* ---- songs (split into ~0.5 MB chunks, max 15 MB per song) ---- */
+const CH=700000,MAX=15*1048576;
+const rd=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(",")[1]);r.onerror=rej;r.readAsDataURL(b)});
+window.cloudSong=async s=>{if(!U)return;if(s.blob.size>MAX){tst("Song over 15 MB – stays on this device only");return}
+ try{const b=await rd(s.blob),n=Math.ceil(b.length/CH);tst("Syncing song…");
+  for(let i=0;i<n;i++)await setDoc(dref("songs",s.id+"_"+i),{sid:s.id,n:i,d:b.slice(i*CH,(i+1)*CH)});
+  await setDoc(dref("songs",s.id),{kind:"meta",id:s.id,name:s.name,title:s.title,type:s.type||"audio/mpeg",added:s.added,parts:n});
+  tst("Song synced ✓")}catch(e){console.warn(e);tst("Song sync failed")}};
+window.cloudSongDel=async id=>{if(!U)return;try{const cs=await getDocs(query(col("songs"),where("sid","==",id)));for(const d of cs.docs)await deleteDoc(d.ref);await deleteDoc(dref("songs",id))}catch(e){console.warn(e)}};
+async function pullSongs(){const M=window.FFMUS;if(!M)return;
+ const qs=await getDocs(query(col("songs"),where("kind","==","meta"))),all=async()=>(await M.DB.t("readonly",o=>o.getAll()))||[];
+ const have=new Set((await all()).map(x=>x.id));let n=0;
+ for(const d of qs.docs){const m=d.data();if(have.has(m.id))continue;
+  try{tst("Downloading "+m.title+"…");const cs=await getDocs(query(col("songs"),where("sid","==",m.id))),
+   parts=cs.docs.map(x=>x.data()).sort((a,b)=>a.n-b.n);if(parts.length<m.parts)continue;
+   const bin=atob(parts.map(p=>p.d).join("")),by=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)by[i]=bin.charCodeAt(i);
+   const blob=new Blob([by],{type:m.type});await M.DB.t("readwrite",o=>o.put({id:m.id,name:m.name,title:m.title,type:m.type,blob,added:m.added}));n++}catch(e){console.warn(e)}}
+ if(n){await M.reload();tst(n+" song"+(n>1?"s":"")+" downloaded ✓")}
+ const rem=new Set(qs.docs.map(d=>d.data().id));for(const s of await all())if(!rem.has(s.id))await cloudSong(s)}
+
+/* ---- run on login / when the app comes back to the foreground ---- */
+async function run(){if(!U||running)return;running=true;lastRun=Date.now();
+ try{await waitFor(()=>window.FFREADY);
+  const r=await getDoc(dref("sync","state")),first=LS("fitflow-su")!==U.uid,dirty=LS("fitflow-dirty")==="1";
+  if(r.exists()){const d=r.data();if(first||(!dirty&&d.t>stamp()))await applyRemote(d,first)}
+  LW("fitflow-su",U.uid);synced=true;if(!r.exists()||first||dirty)ffPush();
+  await pullImages();await pullSongs()}
+ catch(e){console.warn("cloud sync",e);tst("Cloud sync error: "+(e.code||e.message))}
+ running=false}
+A.onAuthStateChanged(auth,u=>{U=u;synced=false;if(u)run()});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&U&&Date.now()-lastRun>20000)run()});
+}
+</script>
+
 </body></html>
